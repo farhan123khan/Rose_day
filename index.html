@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    max-width: 380px;
+    z-index: 2;
+}
+
+.name {
+    font-size: 28px;
+    color: #e60026;
+    font-weight: bold;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px red; }
+    to { text-shadow: 0 0 20px red; }
+}
+
+p {
+    font-size: 18px;
+    color: #444;
+}
+
+button {
+    margin: 10px;
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #e60026;
+    color: white;
+}
+
+.no {
+    background: gray;
+    color: white;
+    position: absolute;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.rose {
+    position: absolute;
+    top: -40px;
+    font-size: 28px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.final {
+    display: none;
+    font-size: 22px;
+    color: #e60026;
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_7c4d1eebc6.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+<div class="name">Happy Rose Day Tarannum🌹</div>
+
+<p>
+You make my life beautiful 💕<br><br>
+Will you be mine forever?
+</p>
+
+<button class="yes" onclick="accepted()">YES ❤️</button>
+<button class="no" id="noBtn" onmouseover="moveButton()">NO 🙈</button>
+
+<div class="final" id="finalMsg">
+Yayyy 😍 I love you sooo much ❤️🌹
+</div>
+
+</div>
+
+<script>
+function createRose() {
+    const rose = document.createElement("div");
+    rose.className = "rose";
+    rose.innerHTML = "🌹";
+    rose.style.left = Math.random() * 100 + "vw";
+    rose.style.animationDuration = (3 + Math.random() * 4) + "s";
+    document.body.appendChild(rose);
+
+    setTimeout(() => rose.remove(), 8000);
+}
+setInterval(createRose, 300);
+
+function accepted() {
+    document.getElementById("finalMsg").style.display = "block";
+}
+
+function moveButton() {
+    const btn = document.getElementById("noBtn");
+    btn.style.top = Math.random() * 80 + "%";
+    btn.style.left = Math.random() * 80 + "%";
+}
+</script>
+
+</body>
+</html>
